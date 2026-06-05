@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortableCloud - Premium File Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">✈️ PortableCloud</div>
+            <nav class="nav">
+                <a href="login.html" class="nav-link btn btn-primary">Login</a>
+                <a href="register.html" class="nav-link btn btn-secondary">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">PortableCloud</h1>
+            <p class="hero-subtitle">Your Personal File Management System - Anywhere, Anytime</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+                <a href="login.html" class="btn btn-secondary">Login</a>
+            </div>
+
+            <div class="hero-features">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📁</div>
+                    <h3 class="feature-title">File Management</h3>
+                    <p class="feature-description">Upload, download, organize, and manage your files with ease</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure Storage</h3>
+                    <p class="feature-description">Your files are encrypted and stored securely on your USB drive</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Analytics</h3>
+                    <p class="feature-description">Track your storage usage and file activity with detailed analytics</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Backup</h3>
+                    <p class="feature-description">Automatic backup system to keep your data safe</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '🌙';
+        themeToggle.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 1000;';
+        document.body.appendChild(themeToggle);
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        themeToggle.innerHTML = savedTheme === 'dark' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'dark' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

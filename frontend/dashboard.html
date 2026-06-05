@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PortableCloud</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">✈️ PortableCloud</div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-view="dashboard">
+                    <span class="sidebar-link-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-link" data-view="files">
+                    <span class="sidebar-link-icon">📁</span>
+                    <span>My Files</span>
+                </a>
+                <a href="#" class="sidebar-link" data-view="analytics">
+                    <span class="sidebar-link-icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="sidebar-link" data-view="activity">
+                    <span class="sidebar-link-icon">🕐</span>
+                    <span>Activity</span>
+                </a>
+                <a href="#" class="sidebar-link" data-view="settings">
+                    <span class="sidebar-link-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto;">
+                <div class="glass-card" style="padding: 1rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Storage Used</p>
+                    <div class="storage-bar">
+                        <div class="storage-fill" id="storageFill" style="width: 0%"></div>
+                    </div>
+                    <div class="storage-info">
+                        <span id="storageUsed">0 GB</span>
+                        <span id="storageTotal">0 GB</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="logoutBtn" style="width: 100%; margin-top: 1rem;">
+                    <span>🚪 Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <div class="container header-content">
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <span id="userDisplay" style="color: var(--text-secondary);"></span>
+                        <button class="theme-toggle" id="themeToggle">🌙</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view-content">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-label">Total Files</div>
+                        <div class="stat-value" id="totalFiles">0</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">📂</div>
+                        <div class="stat-label">Total Folders</div>
+                        <div class="stat-value" id="totalFolders">0</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-label">Storage Used</div>
+                        <div class="stat-value" id="storageUsedStat">0 GB</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-label">Available</div>
+                        <div class="stat-value" id="storageAvailable">0 GB</div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Recent Uploads</h3>
+                    <div id="recentFiles"></div>
+                </div>
+            </div>
+
+            <!-- Files View -->
+            <div id="filesView" class="view-content" style="display: none;">
+                <div class="file-explorer">
+                    <div class="file-explorer-header">
+                        <div class="breadcrumb-nav">
+                            <button class="btn btn-secondary" id="backBtn">⬅️ Back</button>
+                            <div class="breadcrumb" id="breadcrumb"></div>
+                        </div>
+                        <div class="file-actions-bar">
+                            <button class="btn btn-secondary" id="createFolderBtn">📁 New Folder</button>
+                            <button class="btn btn-primary" id="uploadBtn">� Upload</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar" style="margin-bottom: 1rem;">
+                        <input type="text" class="search-input" id="fileSearch" placeholder="Search files and folders...">
+                        <button class="btn btn-primary" id="searchBtn">�</button>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📤</div>
+                        <h3>Drag & Drop files here</h3>
+                        <p class="upload-text">or click to browse</p>
+                        <input type="file" id="fileInput" multiple style="display: none;">
+                    </div>
+
+                    <div class="file-grid" id="fileGrid"></div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analyticsView" class="view-content" style="display: none;">
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Storage Analytics</h3>
+                    <div id="categoryStats"></div>
+                </div>
+
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Largest Files</h3>
+                    <div id="largestFiles"></div>
+                </div>
+
+                <div class="glass-card" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Most Accessed Files</h3>
+                    <div id="accessedFiles"></div>
+                </div>
+            </div>
+
+            <!-- Activity View -->
+            <div id="activityView" class="view-content" style="display: none;">
+                <div class="glass-card" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Recent Activity</h3>
+                    <div class="activity-feed" id="activityFeed"></div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settingsView" class="view-content" style="display: none;">
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Profile Settings</h3>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="profileEmail" class="form-input">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Change Password</h3>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change Password</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Files</h3>
+                <button class="modal-close" id="closeUploadModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="modalUploadArea">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drag & Drop files here</h3>
+                    <p class="upload-text">or click to browse</p>
+                    <input type="file" id="modalFileInput" multiple style="display: none;">
+                </div>
+                <div id="uploadProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Context Menu -->
+    <div class="modal-overlay" id="contextMenu">
+        <div class="modal" style="max-width: 300px;">
+            <div class="modal-body">
+                <button class="btn btn-secondary" id="downloadFileBtn" style="width: 100%; margin-bottom: 0.5rem;">📥 Download</button>
+                <button class="btn btn-secondary" id="renameFileBtn" style="width: 100%; margin-bottom: 0.5rem;">✏️ Rename</button>
+                <button class="btn btn-secondary" id="moveFileBtn" style="width: 100%; margin-bottom: 0.5rem;">📁 Move</button>
+                <button class="btn btn-danger" id="deleteFileBtn" style="width: 100%; margin-bottom: 0.5rem;">🗑️ Delete</button>
+                <button class="btn btn-danger" id="deleteFolderBtn" style="width: 100%; display: none;">🗑️ Delete Folder</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/files.js"></script>
+</body>
+</html>
